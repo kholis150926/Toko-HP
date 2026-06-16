@@ -1,0 +1,13 @@
+services:
+  app:
+    restart: always
+    container_name: toko_sepatu
+    environment:
+      - TZ=Asia/Makassar
+    build:
+      context: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+    command: gunicorn mysite.wsgi:application --bind 0.0.0.0:8000 --workers 8

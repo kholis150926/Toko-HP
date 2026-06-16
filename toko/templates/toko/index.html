@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TokoHP - Handphone Terbaru & Terlengkap</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #f0f2f5; color: #333; }
+
+        /* ===== NAVBAR ===== */
+        nav {
+            background: #0d1117;
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.4);
+        }
+        .logo { font-size: 1.4rem; font-weight: 800; color: #58a6ff; letter-spacing: 1px; }
+        nav ul { list-style: none; display: flex; gap: 2rem; }
+        nav ul a { color: #cdd9e5; text-decoration: none; font-size: 0.9rem; transition: color 0.2s; }
+        nav ul a:hover { color: #58a6ff; }
+        .nav-cart { background: #58a6ff; color: #0d1117 !important; padding: 0.4rem 1rem; border-radius: 20px; font-weight: bold; }
+
+        /* ===== HERO ===== */
+        .hero {
+            background: linear-gradient(135deg, #0d1117 0%, #161b22 50%, #1c2333 100%);
+            color: white;
+            text-align: center;
+            padding: 5rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(88,166,255,0.08) 0%, transparent 60%);
+        }
+        .hero h1 { font-size: 2.8rem; font-weight: 800; margin-bottom: 1rem; position: relative; }
+        .hero h1 span { color: #58a6ff; }
+        .hero p { font-size: 1.1rem; opacity: 0.7; margin-bottom: 2rem; position: relative; }
+        .hero-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; position: relative; }
+        .btn-primary {
+            background: #58a6ff;
+            color: #0d1117;
+            padding: 0.85rem 2.2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(88,166,255,0.4); }
+        .btn-outline {
+            border: 2px solid #58a6ff;
+            color: #58a6ff;
+            padding: 0.85rem 2.2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: background 0.2s;
+        }
+        .btn-outline:hover { background: rgba(88,166,255,0.1); }
+
+        /* ===== BANNER STATS ===== */
+        .stats-bar {
+            background: #58a6ff;
+            color: #0d1117;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+        .stat-item { text-align: center; }
+        .stat-num { font-size: 1.4rem; font-weight: 800; }
+        .stat-label { font-size: 0.75rem; opacity: 0.8; }
+
+        /* ===== SECTION ===== */
+        .section { padding: 3rem 2rem; max-width: 1200px; margin: 0 auto; }
+        .section-header { text-align: center; margin-bottom: 2.5rem; }
+        .section-header h2 { font-size: 2rem; color: #0d1117; margin-bottom: 0.5rem; }
+        .section-header p { color: #666; font-size: 0.95rem; }
+        .section-line {
+            width: 60px;
+            height: 4px;
+            background: #58a6ff;
+            margin: 0.8rem auto;
+            border-radius: 2px;
+        }
+
+        /* ===== PRODUK GRID ===== */
+        .produk-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 1.5rem;
+        }
+
+        /* ===== CARD ===== */
+        .card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+            transition: transform 0.25s, box-shadow 0.25s;
+            position: relative;
+        }
+        .card:hover { transform: translateY(-6px); box-shadow: 0 12px 30px rgba(0,0,0,0.12); }
+        .card-img-wrap { position: relative; overflow: hidden; height: 220px; background: #f8f9fa; }
+        .card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+        .card:hover img { transform: scale(1.05); }
+        .badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            padding: 0.3rem 0.7rem;
+            border-radius: 20px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            z-index: 1;
+        }
+        .badge-tersedia { background: #d1fae5; color: #065f46; }
+        .badge-habis { background: #fee2e2; color: #991b1b; }
+        .card-body { padding: 1.2rem; }
+        .card-nama { font-size: 1rem; font-weight: 700; color: #0d1117; margin-bottom: 0.3rem; }
+        .card-specs { font-size: 0.78rem; color: #999; margin-bottom: 0.8rem; line-height: 1.4; }
+        .card-harga { font-size: 1.25rem; font-weight: 800; color: #e53e3e; margin-bottom: 1rem; }
+        .btn-beli {
+            width: 100%;
+            padding: 0.75rem;
+            background: #0d1117;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+        .btn-beli:hover { background: #1c2333; }
+        .btn-beli:disabled { background: #d1d5db; color: #9ca3af; cursor: not-allowed; }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: #0d1117;
+            color: #8b949e;
+            text-align: center;
+            padding: 2.5rem 1rem;
+            margin-top: 3rem;
+        }
+        footer .footer-logo { font-size: 1.3rem; font-weight: 800; color: #58a6ff; margin-bottom: 0.5rem; }
+        footer p { font-size: 0.85rem; line-height: 1.8; }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 1.8rem; }
+            nav ul { gap: 1rem; }
+            .stats-bar { gap: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav>
+    <div class="logo">📱 TokoHP</div>
+    <ul>
+        <li><a href="#">Beranda</a></li>
+        <li><a href="#produk">Produk</a></li>
+        <li><a href="#">Promo</a></li>
+        <li><a href="#" class="nav-cart">🛒 Keranjang</a></li>
+    </ul>
+</nav>
+
+<!-- ===== HERO ===== -->
+<div class="hero">
+    <h1>Handphone <span>Terbaru</span> &<br>Terpercaya</h1>
+    <p>Garansi resmi · Pengiriman cepat · Harga transparan</p>
+    <div class="hero-buttons">
+        <a href="#produk" class="btn-primary">Lihat Produk →</a>
+        <a href="#" class="btn-outline">Promo Hari Ini</a>
+    </div>
+</div>
+
+<!-- ===== STATS ===== -->
+<div class="stats-bar">
+    <div class="stat-item">
+        <div class="stat-num">500+</div>
+        <div class="stat-label">Produk Tersedia</div>
+    </div>
+    <div class="stat-item">
+        <div class="stat-num">10.000+</div>
+        <div class="stat-label">Pelanggan Puas</div>
+    </div>
+    <div class="stat-item">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Garansi Resmi</div>
+    </div>
+    <div class="stat-item">
+        <div class="stat-num">24 Jam</div>
+        <div class="stat-label">Layanan CS</div>
+    </div>
+</div>
+
+<!-- ===== PRODUK ===== -->
+<div class="section" id="produk">
+    <div class="section-header">
+        <h2>Produk Unggulan</h2>
+        <div class="section-line"></div>
+        <p>Pilihan smartphone terbaik untuk kebutuhan kamu</p>
+    </div>
+
+    <div class="produk-grid">
+        <!-- Loop data dari views.py -->
+        {% for item in produk %}
+        <div class="card">
+            <div class="card-img-wrap">
+                <!-- Badge stok (tersedia / habis) -->
+                <span class="badge {% if item.stok == 'Tersedia' %}badge-tersedia{% else %}badge-habis{% endif %}">
+                    {{ item.stok }}
+                </span>
+                <!-- Gambar dari internet (picsum.photos = placeholder random) -->
+                <img src="{{ item.gambar }}" alt="{{ item.nama }}">
+            </div>
+            <div class="card-body">
+                <div class="card-nama">{{ item.nama }}</div>
+                <div class="card-specs">{{ item.spesifikasi }}</div>
+                <div class="card-harga">{{ item.harga }}</div>
+                <!-- Tombol disable kalau stok habis -->
+                <button class="btn-beli" {% if item.stok == 'Habis' %}disabled{% endif %}>
+                    {% if item.stok == 'Habis' %}
+                        Stok Habis
+                    {% else %}
+                        Beli Sekarang
+                    {% endif %}
+                </button>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+    <div class="footer-logo">📱 TokoHP</div>
+    <p>Toko Handphone Online Terpercaya · Samarinda, Kalimantan Timur</p>
+    <p style="margin-top:0.5rem;">© 2025 TokoHP </p>
+</footer>
+
+</body>
+</html>
